@@ -1,0 +1,146 @@
+{
+  "app": {
+    "name": "InternHub KZ"
+  },
+  "header": {
+    "vacancies": "Vacancies",
+    "logIn": "Log in",
+    "signUp": "Sign up",
+    "saved": "Saved",
+    "admin": "Admin",
+    "logOut": "Log out",
+    "language": "Language"
+  },
+  "common": {
+    "loading": "Loading…",
+    "retry": "Try again",
+    "cancel": "Cancel",
+    "no": "No"
+  },
+  "majors": {
+    "PHILOLOGY": "Philology",
+    "LAW": "Law",
+    "INFORMATION_SYSTEMS": "Information Systems",
+    "ECONOMICS": "Economics",
+    "JOURNALISM": "Journalism"
+  },
+  "fields": {
+    "fullName": "Full name",
+    "email": "Email",
+    "password": "Password",
+    "major": "Major",
+    "title": "Title",
+    "employer": "Employer",
+    "location": "Location",
+    "description": "Description",
+    "requirements": "Requirements",
+    "experience": "Experience",
+    "experienceRequired": "Experience required",
+    "deadline": "Deadline",
+    "pay": "Pay",
+    "applyUrl": "Application link",
+    "verified": "Verified"
+  },
+  "home": {
+    "tagline": "Your first job, verified.",
+    "description": "Internships and entry-level jobs for university students in Kazakhstan.",
+    "browse": "Browse vacancies",
+    "points": {
+      "beginner": {
+        "title": "Only beginner roles",
+        "text": "Internships and first jobs that a student can realistically get."
+      },
+      "checked": {
+        "title": "Checked by hand",
+        "text": "Vacancies marked Verified have been reviewed by a person."
+      },
+      "sorted": {
+        "title": "Sorted by major",
+        "text": "Filter by your field of study and skip everything else."
+      }
+    }
+  },
+  "vacancies": {
+    "title": "Vacancies",
+    "filters": "Filters",
+    "allMajors": "All majors",
+    "noExperience": "No experience",
+    "verifiedOnly": "Verified only",
+    "empty": "No vacancies match these filters."
+  },
+  "vacancy": {
+    "verified": "Verified",
+    "save": "Save",
+    "saved": "Saved"
+  },
+  "details": {
+    "back": "All vacancies",
+    "apply": "Apply on employer's website",
+    "experienceRequired": "Required",
+    "noExperience": "Not required",
+    "notFound": "This vacancy does not exist or has been removed."
+  },
+  "login": {
+    "title": "Log in",
+    "submit": "Log in",
+    "noAccount": "No account yet?"
+  },
+  "register": {
+    "title": "Create a student account",
+    "submit": "Sign up",
+    "haveAccount": "Already have an account?",
+    "chooseMajor": "Choose a major"
+  },
+  "saved": {
+    "title": "Saved vacancies",
+    "empty": "You have not saved any vacancies yet.",
+    "remove": "Remove"
+  },
+  "admin": {
+    "title": "Manage vacancies",
+    "add": "Add vacancy",
+    "addTitle": "Add vacancy",
+    "editTitle": "Edit vacancy",
+    "create": "Create vacancy",
+    "saveChanges": "Save changes",
+    "actions": "Actions",
+    "edit": "Edit",
+    "delete": "Delete",
+    "deleteTitle": "Delete vacancy?",
+    "deleteMessage": "“{{title}}” will be deleted permanently, including from students' saved lists.",
+    "empty": "There are no vacancies yet.",
+    "locationHint": "Almaty or Remote",
+    "payHint": "150 000 ₸/month or Unpaid"
+  },
+  "validation": {
+    "required": "This field is required.",
+    "email": "Enter a valid email address.",
+    "passwordShort": "Use at least 8 characters.",
+    "passwordLong": "This password is too long.",
+    "url": "Enter a link that starts with http:// or https://.",
+    "checkFields": "Check the highlighted fields."
+  },
+  "errors": {
+    "network": "Cannot reach the server. Check your connection.",
+    "invalid": "Some of the data is invalid. Check it and try again.",
+    "unauthorized": "Your session has ended. Log in again.",
+    "forbidden": "You do not have permission to do this.",
+    "notFound": "The item was not found. It may have been removed.",
+    "conflict": "This conflicts with existing data.",
+    "server": "The server ran into a problem. Try again later.",
+    "unknown": "Something went wrong.",
+    "credentials": "Wrong email or password.",
+    "emailTaken": "This email is already registered."
+  },
+  "toast": {
+    "saved": "Vacancy saved",
+    "removed": "Removed from saved",
+    "created": "Vacancy created",
+    "updated": "Vacancy updated",
+    "deleted": "Vacancy deleted"
+  },
+  "notFound": {
+    "message": "This page does not exist.",
+    "home": "Go to the home page"
+  }
+}
