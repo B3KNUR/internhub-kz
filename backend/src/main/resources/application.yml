@@ -11,7 +11,8 @@ spring:
       ddl-auto: ${JPA_DDL_AUTO:update}
 
 server:
-  port: ${SERVER_PORT:8080}
+  # Docker sets SERVER_PORT; a local run follows BACKEND_PORT from .env
+  port: ${SERVER_PORT:${BACKEND_PORT:8080}}
 
 app:
   jwt:

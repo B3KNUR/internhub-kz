@@ -1,0 +1,59 @@
+name: internhub
+
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_DB: ${DB_NAME:?Create .env from .env.example}
+      POSTGRES_USER: ${DB_USER:?Create .env from .env.example}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?Create .env from .env.example}
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    healthcheck:
+      # Checks over TCP, which only answers once first-time initialisation has finished
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    restart: unless-stopped
+
+  backend:
+    build: ./backend
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      SERVER_PORT: 8080
+      DB_HOST: db
+      DB_PORT: 5432
+      DB_NAME: ${DB_NAME:?Create .env from .env.example}
+      DB_USER: ${DB_USER:?Create .env from .env.example}
+      DB_PASSWORD: ${DB_PASSWORD:?Create .env from .env.example}
+      ADMIN_EMAIL: ${ADMIN_EMAIL:?Create .env from .env.example}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:?Create .env from .env.example}
+      JWT_SECRET: ${JWT_SECRET:?Create .env from .env.example}
+      JWT_EXPIRATION: ${JWT_EXPIRATION:-24h}
+      CORS_ALLOWED_ORIGIN: ${CORS_ALLOWED_ORIGIN:-http://localhost:5173}
+    ports:
+      - "127.0.0.1:${BACKEND_PORT:-8080}:8080"
+    healthcheck:
+      test: ["CMD", "curl", "--fail", "--silent", "--output", "/dev/null", "http://localhost:8080/api/vacancies"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+      start_period: 10s
+    restart: unless-stopped
+
+  frontend:
+    build: ./frontend
+    depends_on:
+      backend:
+        condition: service_healthy
+    environment:
+      BACKEND_URL: http://backend:8080
+    ports:
+      - "127.0.0.1:${FRONTEND_PORT:-3000}:80"
+    restart: unless-stopped
+
+volumes:
+  db-data:

@@ -75,15 +75,16 @@ export function Header() {
         <Link to="/" className="text-lg font-bold tracking-tight">
           {t('app.name')}
         </Link>
-        <nav className="flex flex-1 flex-wrap items-center gap-x-4 gap-y-3">
+        <nav>
           <NavLink to="/vacancies" className={navLinkClass}>
             {t('header.vacancies')}
           </NavLink>
-          <div className="ml-auto flex flex-wrap items-center justify-end gap-x-4 gap-y-3">
-            <LanguageSwitch />
-            <AccountLinks />
-          </div>
         </nav>
+        {/* Wraps onto its own line on narrow screens */}
+        <div className="ml-auto flex flex-wrap items-center justify-end gap-x-4 gap-y-3">
+          <LanguageSwitch />
+          <AccountLinks />
+        </div>
       </div>
     </header>
   );

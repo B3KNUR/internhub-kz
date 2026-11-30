@@ -13,7 +13,8 @@ import './index.css';
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
-    <BrowserRouter>
+    {/* Filters are stored in the URL, so URL updates must apply at once or inputs flicker */}
+    <BrowserRouter useTransitions={false}>
       <AuthProvider>
         <ToastProvider>
           <App />
